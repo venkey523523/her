@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sathwika ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+  background: radial-gradient(circle at top, #49245c, #100b20 70%);
+  text-align: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  padding: 25px;
+  border: 1px solid #b77acb66;
+  border-radius: 25px;
+  background: #ffffff0d;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 40px #d46aff25;
+}
+
+.tag {
+  color: #ffc4e8;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+h1 {
+  font-size: 34px;
+  margin: 12px 0;
+  color: #ffcaef;
+}
+
+.subtitle {
+  color: #e5d6ed;
+  margin-bottom: 22px;
+}
+
+.birthday-img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 1px solid #ffffff55;
+  margin-bottom: 25px;
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.time {
+  background: #ffffff14;
+  padding: 15px 3px;
+  border-radius: 13px;
+}
+
+.time span {
+  display: block;
+  font-size: 25px;
+  color: #ffb9e5;
+  font-weight: bold;
+}
+
+.time small {
+  font-size: 10px;
+  color: #ddd;
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 13px;
+  color: #e7c8ed;
+}
+
+#surprise {
+  display: none;
+  padding: 20px 0;
+  animation: appear 1s ease;
+}
+
+#surprise h2 {
+  color: #ffb9e5;
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+#surprise p {
+  line-height: 1.7;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="tag">A SPECIAL COUNTDOWN</div>
+
+  <h1>SATHWIKA ❤️</h1>
+
+  <p class="subtitle">
+    Someone special deserves a special day...
+  </p>
+
+  <!-- Replace birthday.jpg with your photo -->
+  <img src="https://uploads.onecompiler.io/442nn6vvy/1796983576426/WhatsApp%20Image%202026-12-08%20at%201.52.47%20PM.jpeg"
+       class="birthday-img"
+       alt="Sathwika">
+
+  <div id="countdown" class="countdown">
+
+    <div class="time">
+      <span id="days">00</span>
+      <small>DAYS</small>
+    </div>
+
+    <div class="time">
+      <span id="hours">00</span>
+      <small>HOURS</small>
+    </div>
+
+    <div class="time">
+      <span id="minutes">00</span>
+      <small>MINUTES</small>
+    </div>
+
+    <div class="time">
+      <span id="seconds">00</span>
+      <small>SECONDS</small>
+    </div>
+
+  </div>
+
+  <div id="surprise">
+    <h2>🎂 Happy Birthday! ❤️</h2>
+    <p>
+      Happy Birthday, Sathwika ❤️<br>
+      You are truly special!<br>
+      May your day be filled with happiness,
+      beautiful memories and endless smiles. ✨
+    </p>
+  </div>
+
+  <div class="footer">
+    ✨ 27 DECEMBER 2026 ✨
+    <br><br>
+    Made with ❤️
+  </div>
+
+</div>
+
+<script>
+const birthday = new Date(
+  "December 27, 2026 00:00:00"
+).getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  const distance = birthday - now;
+
+  if (distance <= 0) {
+    document.getElementById("countdown").style.display = "none";
+    document.getElementById("surprise").style.display = "block";
+    return;
+  }
+
+  document.getElementById("days").textContent =
+    Math.floor(distance / 86400000);
+
+  document.getElementById("hours").textContent =
+    Math.floor((distance / 3600000) % 24);
+
+  document.getElementById("minutes").textContent =
+    Math.floor((distance / 60000) % 60);
+
+  document.getElementById("seconds").textContent =
+    Math.floor((distance / 1000) % 60);
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
